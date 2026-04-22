@@ -1,0 +1,789 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003" ToolsVersion="4.0">
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProductVersion>8.0.50727</ProductVersion>
+    <SchemaVersion>2.0</SchemaVersion>
+    <ProjectGuid>{6700FD58-670F-49F7-A455-803A4D6D4C26}</ProjectGuid>
+    <OutputType>Library</OutputType>
+    <AppDesignerFolder>Properties</AppDesignerFolder>
+    <RootNamespace>RESISFRONT</RootNamespace>
+    <AssemblyName>RESISFRONT</AssemblyName>
+    <TargetFrameworkVersion>v3.5</TargetFrameworkVersion>
+    <FileUpgradeFlags>
+    </FileUpgradeFlags>
+    <OldToolsVersion>2.0</OldToolsVersion>
+    <UpgradeBackupLocation />
+    <PublishUrl>publish\</PublishUrl>
+    <Install>true</Install>
+    <InstallFrom>Disk</InstallFrom>
+    <UpdateEnabled>false</UpdateEnabled>
+    <UpdateMode>Foreground</UpdateMode>
+    <UpdateInterval>7</UpdateInterval>
+    <UpdateIntervalUnits>Days</UpdateIntervalUnits>
+    <UpdatePeriodically>false</UpdatePeriodically>
+    <UpdateRequired>false</UpdateRequired>
+    <MapFileExtensions>true</MapFileExtensions>
+    <ApplicationRevision>0</ApplicationRevision>
+    <ApplicationVersion>1.0.0.%2a</ApplicationVersion>
+    <IsWebBootstrapper>false</IsWebBootstrapper>
+    <UseApplicationTrust>false</UseApplicationTrust>
+    <BootstrapperEnabled>true</BootstrapperEnabled>
+    <TargetFrameworkProfile>
+    </TargetFrameworkProfile>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>bin\Debug\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+    <PlatformTarget>x86</PlatformTarget>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <CodeAnalysisRuleSet>AllRules.ruleset</CodeAnalysisRuleSet>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <OutputPath>bin\Release\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+    <CodeAnalysisRuleSet>AllRules.ruleset</CodeAnalysisRuleSet>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug2|AnyCPU' ">
+    <OutputPath>bin\Debug2\</OutputPath>
+    <CodeAnalysisRuleSet>AllRules.ruleset</CodeAnalysisRuleSet>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|x86' ">
+    <DebugSymbols>true</DebugSymbols>
+    <OutputPath>bin\x86\Debug\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <DebugType>full</DebugType>
+    <PlatformTarget>x86</PlatformTarget>
+    <ErrorReport>prompt</ErrorReport>
+    <CodeAnalysisRuleSet>AllRules.ruleset</CodeAnalysisRuleSet>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|x86' ">
+    <OutputPath>bin\x86\Release\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <Optimize>true</Optimize>
+    <DebugType>pdbonly</DebugType>
+    <PlatformTarget>x86</PlatformTarget>
+    <ErrorReport>prompt</ErrorReport>
+    <CodeAnalysisRuleSet>AllRules.ruleset</CodeAnalysisRuleSet>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug2|x86' ">
+    <OutputPath>bin\x86\Debug2\</OutputPath>
+    <PlatformTarget>x86</PlatformTarget>
+    <CodeAnalysisRuleSet>AllRules.ruleset</CodeAnalysisRuleSet>
+  </PropertyGroup>
+  <PropertyGroup>
+    <ApplicationIcon>bukalemun.ico</ApplicationIcon>
+  </PropertyGroup>
+  <PropertyGroup>
+    <StartupObject />
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="AxInterop.MSMask, Version=1.1.0.0, Culture=neutral" />
+    <Reference Include="AxInterop._CIDshowPlus, Version=1.0.0.0, Culture=neutral, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\RESISFRONTDLL\bin\Debug\dll\AxInterop._CIDshowPlus.dll</HintPath>
+    </Reference>
+    <Reference Include="CrystalDecisions.CrystalReports.Engine, Version=13.0.2000.0, Culture=neutral, PublicKeyToken=692fbea5521e1304, processorArchitecture=MSIL" />
+    <Reference Include="CrystalDecisions.ReportSource, Version=13.0.2000.0, Culture=neutral, PublicKeyToken=692fbea5521e1304, processorArchitecture=MSIL" />
+    <Reference Include="CrystalDecisions.Shared, Version=13.0.2000.0, Culture=neutral, PublicKeyToken=692fbea5521e1304, processorArchitecture=MSIL" />
+    <Reference Include="CrystalDecisions.Windows.Forms, Version=13.0.2000.0, Culture=neutral, PublicKeyToken=692fbea5521e1304, processorArchitecture=MSIL" />
+    <Reference Include="Interop.MSMask, Version=1.1.0.0, Culture=neutral" />
+    <Reference Include="Interop._CIDshowPlus, Version=1.0.0.0, Culture=neutral, processorArchitecture=MSIL" />
+    <Reference Include="IPAddressBox">
+      <HintPath>..\..\RESİS KOD VE SETUP\yazarkasa\PCPOSECR_0216_src\lib\IPAddressBox.dll</HintPath>
+    </Reference>
+    <Reference Include="KompLibGulsah, Version=1.0.2019.21750, Culture=neutral">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\..\RESIS\RESISBACKDLL\bin\Debug\KompLibGulsah.dll</HintPath>
+    </Reference>
+    <Reference Include="PCPOSOKC">
+      <HintPath>..\..\RESİS KOD VE SETUP\yazarkasa\PCPOSECR_0216_src\lib\PCPOSOKC.dll</HintPath>
+    </Reference>
+    <Reference Include="System" />
+    <Reference Include="System.configuration">
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="System.Data" />
+    <Reference Include="System.Deployment" />
+    <Reference Include="System.Drawing" />
+    <Reference Include="System.EnterpriseServices" />
+    <Reference Include="System.Management" />
+    <Reference Include="System.Runtime.Serialization" />
+    <Reference Include="System.ServiceModel" />
+    <Reference Include="System.Web" />
+    <Reference Include="System.Web.Services" />
+    <Reference Include="System.Windows.Forms" />
+    <Reference Include="System.Xml" />
+    <Reference Include="TabControl">
+      <HintPath>..\..\RESİS KOD VE SETUP\yazarkasa\PCPOSECR_0216_src\lib\TabControl.dll</HintPath>
+    </Reference>
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="baglanti.cs" />
+    <Compile Include="Class1.cs" />
+    <Compile Include="Dil.cs" />
+    <Compile Include="fis_kes.cs" />
+    <Compile Include="frm.Yazarkasa.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="frm.Yazarkasa.Designer.cs">
+      <DependentUpon>frm.Yazarkasa.cs</DependentUpon>
+    </Compile>
+    <Compile Include="frmadet.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="frmadet.Designer.cs">
+      <DependentUpon>frmadet.cs</DependentUpon>
+    </Compile>
+    <Compile Include="frmadisyonbas.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="frmAdisyonBol.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="frmAdisyonBol.Designer.cs">
+      <DependentUpon>frmAdisyonBol.cs</DependentUpon>
+    </Compile>
+    <Compile Include="frmAdisyonSec.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="frmAdisyonSec.Designer.cs">
+      <DependentUpon>frmAdisyonSec.cs</DependentUpon>
+    </Compile>
+    <Compile Include="frmAdisyonSecPaket.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="frmAdisyonSecPaket.Designer.cs">
+      <DependentUpon>frmAdisyonSecPaket.cs</DependentUpon>
+    </Compile>
+    <Compile Include="frmAdisyonSecSatis.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="frmAdisyonSecSatis.Designer.cs">
+      <DependentUpon>frmAdisyonSecSatis.cs</DependentUpon>
+    </Compile>
+    <Compile Include="frmAdisyonIzleme.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="frmAdisyonIzleme.Designer.cs">
+      <DependentUpon>frmAdisyonIzleme.cs</DependentUpon>
+    </Compile>
+    <Compile Include="frmadisyoparcala.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="frmadisyoparcala.Designer.cs">
+      <DependentUpon>frmadisyoparcala.cs</DependentUpon>
+    </Compile>
+    <Compile Include="frmAnaForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="frmAnaForm.Designer.cs">
+      <DependentUpon>frmAnaForm.cs</DependentUpon>
+    </Compile>
+    <Compile Include="frmCallerId.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="frmCallerId.Designer.cs">
+      <DependentUpon>frmCallerId.cs</DependentUpon>
+    </Compile>
+    <Compile Include="frmCard.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="frmCard.Designer.cs">
+      <DependentUpon>frmCard.cs</DependentUpon>
+    </Compile>
+    <Compile Include="frmDegerTanimlama.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="frmDilAnahtarTopla.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="frmDilAnahtarTopla.Designer.cs">
+      <DependentUpon>frmDilAnahtarTopla.cs</DependentUpon>
+    </Compile>
+    <Compile Include="frmDilIslem.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="frmDilIslem.designer.cs">
+      <DependentUpon>frmDilIslem.cs</DependentUpon>
+    </Compile>
+    <Compile Include="frmDilSec.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="frmDilSec.designer.cs">
+      <DependentUpon>frmDilSec.cs</DependentUpon>
+    </Compile>
+    <Compile Include="frmEkOzellik.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="frmEkOzellik.Designer.cs">
+      <DependentUpon>frmEkOzellik.cs</DependentUpon>
+    </Compile>
+    <Compile Include="frmFatura.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="frmFatura.Designer.cs">
+      <DependentUpon>frmFatura.cs</DependentUpon>
+    </Compile>
+    <Compile Include="frmFisBas.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="frmFisBas.Designer.cs">
+      <DependentUpon>frmFisBas.cs</DependentUpon>
+    </Compile>
+    <Compile Include="frmFiyatGor.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="frmFiyatGor.Designer.cs">
+      <DependentUpon>frmFiyatGor.cs</DependentUpon>
+    </Compile>
+    <Compile Include="frmGramajGiris.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="frmGramajGiris.Designer.cs">
+      <DependentUpon>frmGramajGiris.cs</DependentUpon>
+    </Compile>
+    <Compile Include="frmGunlukTahsilatPos.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="frmGunlukTahsilatPos.designer.cs">
+      <DependentUpon>frmGunlukTahsilatPos.cs</DependentUpon>
+    </Compile>
+    <Compile Include="frmHataMesaji.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="frmHataMesaji.Designer.cs">
+      <DependentUpon>frmHataMesaji.cs</DependentUpon>
+    </Compile>
+    <Compile Include="frmHesapAktar.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="frmHesapAktar.Designer.cs">
+      <DependentUpon>frmHesapAktar.cs</DependentUpon>
+    </Compile>
+    <Compile Include="frmHesapKapat.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="frmHesapKapat.Designer.cs">
+      <DependentUpon>frmHesapKapat.cs</DependentUpon>
+    </Compile>
+    <Compile Include="frmHizliSatis.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="frmHizliSatis.Designer.cs">
+      <DependentUpon>frmHizliSatis.cs</DependentUpon>
+    </Compile>
+    <Compile Include="frmIade.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="frmIade.Designer.cs">
+      <DependentUpon>frmIade.cs</DependentUpon>
+    </Compile>
+    <Compile Include="frmIadeAdet.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="frmIadeAdet.Designer.cs">
+      <DependentUpon>frmIadeAdet.cs</DependentUpon>
+    </Compile>
+    <Compile Include="frmIndirim.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="frmIndirim.Designer.cs">
+      <DependentUpon>frmIndirim.cs</DependentUpon>
+    </Compile>
+    <Compile Include="frmKullaniciGiris.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="frmKullaniciGiris.Designer.cs">
+      <DependentUpon>frmKullaniciGiris.cs</DependentUpon>
+    </Compile>
+    <Compile Include="frmKuverGiris.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="frmKuverGiris.Designer.cs">
+      <DependentUpon>frmKuverGiris.cs</DependentUpon>
+    </Compile>
+    <Compile Include="frmMenuDegisim.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="frmMenuDegisim.Designer.cs">
+      <DependentUpon>frmMenuDegisim.cs</DependentUpon>
+    </Compile>
+    <Compile Include="frmMusteriSec.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="frmMusteriSec.Designer.cs">
+      <DependentUpon>frmMusteriSec.cs</DependentUpon>
+    </Compile>
+    <Compile Include="frmnot.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="frmnot.Designer.cs">
+      <DependentUpon>frmnot.cs</DependentUpon>
+    </Compile>
+    <Compile Include="frmPaket.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="frmPaket.Designer.cs">
+      <DependentUpon>frmPaket.cs</DependentUpon>
+    </Compile>
+    <Compile Include="frmRapgor.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="frmraporgorcs.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="frmraporgorcs.Designer.cs">
+      <DependentUpon>frmraporgorcs.cs</DependentUpon>
+    </Compile>
+    <Compile Include="frmSiparis.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="frmSiparis.Designer.cs">
+      <DependentUpon>frmSiparis.cs</DependentUpon>
+    </Compile>
+    <Compile Include="frmSiparis2.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="frmSiparis2.designer.cs">
+      <DependentUpon>frmSiparis2.cs</DependentUpon>
+    </Compile>
+    <Compile Include="frmSirketGider.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="frmUrunindirim.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="frmUrunindirim.Designer.cs">
+      <DependentUpon>frmUrunindirim.cs</DependentUpon>
+    </Compile>
+    <Compile Include="frmWait.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="frmWait.Designer.cs">
+      <DependentUpon>frmWait.cs</DependentUpon>
+    </Compile>
+    <Compile Include="frmyemeksepetisiparis.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="frmyemeksepetisiparis.designer.cs">
+      <DependentUpon>frmyemeksepetisiparis.cs</DependentUpon>
+    </Compile>
+    <Compile Include="frm_satilan_urun.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="hesapmakinasi.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="hesapmakinasi.designer.cs">
+      <DependentUpon>hesapmakinasi.cs</DependentUpon>
+    </Compile>
+    <Compile Include="hizliiade.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="hizliiade.Designer.cs">
+      <DependentUpon>hizliiade.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Kutuphane.cs" />
+    <Compile Include="mousecopier.cs" />
+    <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="Properties\Resources.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>Resources.resx</DependentUpon>
+    </Compile>
+    <Compile Include="Properties\Settings.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTimeSharedInput>True</DesignTimeSharedInput>
+      <DependentUpon>Settings.settings</DependentUpon>
+    </Compile>
+    <Compile Include="rpr_gunluk_satilan.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>rpr_gunluk_satilan.rpt</DependentUpon>
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="rptGunlukTahsilatPos.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>rptGunlukTahsilatPos.rpt</DependentUpon>
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Sabitler.cs" />
+    <Compile Include="Service References\yemweb\Reference.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Compile>
+    <Compile Include="Veritabani.cs" />
+    <Compile Include="Web References\com.yemeksepeti.messaging\Reference.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>Reference.map</DependentUpon>
+    </Compile>
+    <Compile Include="WinApi.cs" />
+  </ItemGroup>
+  <ItemGroup>
+    <EmbeddedResource Include="frm.Yazarkasa.resx">
+      <SubType>Designer</SubType>
+      <DependentUpon>frm.Yazarkasa.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="frmadet.resx">
+      <DependentUpon>frmadet.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="frmadisyonbas.resx">
+      <DependentUpon>frmadisyonbas.cs</DependentUpon>
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+    <EmbeddedResource Include="frmAdisyonBol.resx">
+      <DependentUpon>frmAdisyonBol.cs</DependentUpon>
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+    <EmbeddedResource Include="frmAdisyonSec.resx">
+      <DependentUpon>frmAdisyonSec.cs</DependentUpon>
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+    <EmbeddedResource Include="frmAdisyonSecPaket.resx">
+      <DependentUpon>frmAdisyonSecPaket.cs</DependentUpon>
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+    <EmbeddedResource Include="frmAdisyonSecSatis.resx">
+      <DependentUpon>frmAdisyonSecSatis.cs</DependentUpon>
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+    <EmbeddedResource Include="frmAdisyonIzleme.resx">
+      <SubType>Designer</SubType>
+      <DependentUpon>frmAdisyonIzleme.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="frmadisyoparcala.resx">
+      <DependentUpon>frmadisyoparcala.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="frmAnaForm.resx">
+      <DependentUpon>frmAnaForm.cs</DependentUpon>
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+    <EmbeddedResource Include="frmCallerId.resx">
+      <SubType>Designer</SubType>
+      <DependentUpon>frmCallerId.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="frmCard.resx">
+      <SubType>Designer</SubType>
+      <DependentUpon>frmCard.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="frmDegerTanimlama.resx">
+      <DependentUpon>frmDegerTanimlama.cs</DependentUpon>
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+    <EmbeddedResource Include="frmDilAnahtarTopla.resx">
+      <SubType>Designer</SubType>
+      <DependentUpon>frmDilAnahtarTopla.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="frmDilIslem.resx">
+      <DependentUpon>frmDilIslem.cs</DependentUpon>
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+    <EmbeddedResource Include="frmDilSec.resx">
+      <DependentUpon>frmDilSec.cs</DependentUpon>
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+    <EmbeddedResource Include="frmEkOzellik.resx">
+      <SubType>Designer</SubType>
+      <DependentUpon>frmEkOzellik.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="frmFatura.resx">
+      <SubType>Designer</SubType>
+      <DependentUpon>frmFatura.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="frmFisBas.resx">
+      <SubType>Designer</SubType>
+      <DependentUpon>frmFisBas.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="frmFiyatGor.resx">
+      <SubType>Designer</SubType>
+      <DependentUpon>frmFiyatGor.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="frmGramajGiris.resx">
+      <SubType>Designer</SubType>
+      <DependentUpon>frmGramajGiris.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="frmGunlukTahsilatPos.resx">
+      <DependentUpon>frmGunlukTahsilatPos.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="frmHataMesaji.resx">
+      <SubType>Designer</SubType>
+      <DependentUpon>frmHataMesaji.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="frmHesapAktar.resx">
+      <SubType>Designer</SubType>
+      <DependentUpon>frmHesapAktar.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="frmHesapKapat.resx">
+      <SubType>Designer</SubType>
+      <DependentUpon>frmHesapKapat.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="frmHizliSatis.resx">
+      <SubType>Designer</SubType>
+      <DependentUpon>frmHizliSatis.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="frmIade.resx">
+      <SubType>Designer</SubType>
+      <DependentUpon>frmIade.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="frmIadeAdet.resx">
+      <SubType>Designer</SubType>
+      <DependentUpon>frmIadeAdet.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="frmIndirim.resx">
+      <SubType>Designer</SubType>
+      <DependentUpon>frmIndirim.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="frmKullaniciGiris.resx">
+      <DependentUpon>frmKullaniciGiris.cs</DependentUpon>
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+    <EmbeddedResource Include="frmKuverGiris.resx">
+      <DependentUpon>frmKuverGiris.cs</DependentUpon>
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+    <EmbeddedResource Include="frmMenuDegisim.resx">
+      <DependentUpon>frmMenuDegisim.cs</DependentUpon>
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+    <EmbeddedResource Include="frmMusteriSec.resx">
+      <DependentUpon>frmMusteriSec.cs</DependentUpon>
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+    <EmbeddedResource Include="frmnot.resx">
+      <DependentUpon>frmnot.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="frmPaket.resx">
+      <SubType>Designer</SubType>
+      <DependentUpon>frmPaket.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="frmRapgor.resx">
+      <DependentUpon>frmRapgor.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="frmraporgorcs.resx">
+      <DependentUpon>frmraporgorcs.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="frmSiparis.resx">
+      <SubType>Designer</SubType>
+      <DependentUpon>frmSiparis.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="frmSiparis2.resx">
+      <DependentUpon>frmSiparis2.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="frmSirketGider.resx">
+      <DependentUpon>frmSirketGider.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="frmUrunindirim.resx">
+      <DependentUpon>frmUrunindirim.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="frmWait.resx">
+      <SubType>Designer</SubType>
+      <DependentUpon>frmWait.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="frmyemeksepetisiparis.resx">
+      <DependentUpon>frmyemeksepetisiparis.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="frm_satilan_urun.resx">
+      <DependentUpon>frm_satilan_urun.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="hesapmakinasi.resx">
+      <DependentUpon>hesapmakinasi.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="hizliiade.resx">
+      <DependentUpon>hizliiade.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Properties\Resources.resx">
+      <SubType>Designer</SubType>
+      <Generator>ResXFileCodeGenerator</Generator>
+      <LastGenOutput>Resources.Designer.cs</LastGenOutput>
+    </EmbeddedResource>
+    <EmbeddedResource Include="rpr_gunluk_satilan.rpt">
+      <Generator>CrystalDecisions.VSDesigner.CodeGen.ReportCodeGenerator</Generator>
+      <LastGenOutput>rpr_gunluk_satilan.cs</LastGenOutput>
+    </EmbeddedResource>
+    <EmbeddedResource Include="rptGunlukTahsilatPos.rpt">
+      <Generator>CrystalDecisions.VSDesigner.CodeGen.ReportCodeGenerator</Generator>
+      <LastGenOutput>rptGunlukTahsilatPos.cs</LastGenOutput>
+    </EmbeddedResource>
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="App.ico" />
+    <Content Include="bukalemun.ico" />
+    <Content Include="Resources\0.png" />
+    <Content Include="Resources\1.png" />
+    <Content Include="Resources\2.png" />
+    <Content Include="Resources\3.png" />
+    <Content Include="Resources\4.png" />
+    <Content Include="Resources\5.png" />
+    <Content Include="Resources\6.png" />
+    <Content Include="Resources\648.jpg" />
+    <Content Include="Resources\7.png" />
+    <Content Include="Resources\8.png" />
+    <Content Include="Resources\9.png" />
+    <Content Include="Resources\adisyon1.png" />
+    <Content Include="Resources\adisyon2.png" />
+    <Content Include="Resources\adpar1.png" />
+    <Content Include="Resources\adpar2.png" />
+    <None Include="Service References\yemweb\Reference.svcmap">
+      <Generator>WCF Proxy Generator</Generator>
+      <LastGenOutput>Reference.cs</LastGenOutput>
+    </None>
+    <None Include="Service References\yemweb\configuration.svcinfo" />
+    <None Include="Service References\yemweb\configuration91.svcinfo" />
+    <None Include="Properties\DataSources\System.Data.DataSet.datasource" />
+    <None Include="Properties\DataSources\System.Data.DataTable.datasource" />
+    <None Include="app.config" />
+    <None Include="Properties\Settings.settings">
+      <Generator>SettingsSingleFileGenerator</Generator>
+      <LastGenOutput>Settings.Designer.cs</LastGenOutput>
+    </None>
+    <None Include="Resources\basili4.png" />
+    <None Include="Resources\bgp.png" />
+    <None Include="Resources\back.png" />
+    <None Include="Resources\bgg.jpg" />
+    <Content Include="Resources\blues.jpg" />
+    <None Include="Resources\buton1.png" />
+    <None Include="Resources\buton2.png" />
+    <Content Include="Resources\cikis1.png" />
+    <Content Include="Resources\cikis2.png" />
+    <Content Include="Resources\crvv.png" />
+    <None Include="ClassDiagram1.cd" />
+    <None Include="ClassDiagram2.cd" />
+    <None Include="Resources\diktorgens.png" />
+    <None Include="Resources\duragan4.png" />
+    <None Include="Resources\diktorgenkursat.png" />
+    <None Include="Resources\duragan41.png" />
+    <Content Include="Resources\fis1.png" />
+    <Content Include="Resources\fis2.png" />
+    <Content Include="Resources\fisb1.png" />
+    <Content Include="Resources\fisb2.png" />
+    <Content Include="Resources\gonder1.png" />
+    <Content Include="Resources\gonder2.png" />
+    <Content Include="Resources\grann.png" />
+    <Content Include="Resources\grannn.png" />
+    <Content Include="Resources\gunc1.png" />
+    <Content Include="Resources\gunc2.png" />
+    <Content Include="Resources\hesapa1.png" />
+    <Content Include="Resources\hesapa2.png" />
+    <Content Include="Resources\hesapk1.png" />
+    <Content Include="Resources\hesapk2.png" />
+    <Content Include="Resources\hizli1.png" />
+    <Content Include="Resources\hizli2.png" />
+    <Content Include="Resources\hizli21.png" />
+    <Content Include="Resources\iade1.png" />
+    <Content Include="Resources\iade2.png" />
+    <Content Include="Resources\indirim1.png" />
+    <Content Include="Resources\indirim2.png" />
+    <Content Include="Resources\isik.png" />
+    <None Include="Resources\kares.png" />
+    <None Include="Resources\karekursat.png" />
+    <Content Include="Resources\kckahsap.jpg" />
+    <None Include="Resources\nokta.png" />
+    <None Include="Resources\kirmizi.png" />
+    <None Include="Resources\mavi.png" />
+    <Content Include="Resources\paket1.png" />
+    <Content Include="Resources\paket2.png" />
+    <None Include="Resources\pasif1.png" />
+    <None Include="Resources\pasif6.png" />
+    <None Include="Resources\pasif2.png" />
+    <None Include="Resources\pasif3.png" />
+    <None Include="Resources\pasif4.png" />
+    <None Include="Resources\pasif5.png" />
+    <Content Include="Resources\pkt1.png" />
+    <Content Include="Resources\pkt2.png" />
+    <Content Include="Resources\resis.png" />
+    <None Include="Resources\resis1.png" />
+    <Content Include="Resources\resis2.png" />
+    <Content Include="Resources\resis3.png" />
+    <Content Include="Resources\resis4.png" />
+    <None Include="Resources\sil.png" />
+    <None Include="Resources\Resis7.png" />
+    <None Include="Resources\resis5.png" />
+    <None Include="Resources\resis41.png" />
+    <Content Include="Resources\resis6.png" />
+    <Content Include="Resources\resis8.png" />
+    <None Include="Resources\son.png" />
+    <None Include="Resources\son1.png" />
+    <Content Include="Resources\syhgran.png" />
+    <Content Include="Resources\urunn1.png" />
+    <Content Include="Resources\urunn2.png" />
+    <Content Include="Resources\v.png" />
+    <None Include="Resources\yuvarlakkursat.png" />
+    <Content Include="Resources\yuvarlaks.png" />
+    <None Include="Service References\yemweb\Integration.wsdl" />
+    <None Include="Service References\yemweb\RESISFRONT.yemweb.RestaurantStatusEntity.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Web References\com.yemeksepeti.messaging\Integration.wsdl" />
+    <None Include="Web References\com.yemeksepeti.messaging\Reference.map">
+      <Generator>MSDiscoCodeGenerator</Generator>
+      <LastGenOutput>Reference.cs</LastGenOutput>
+    </None>
+    <None Include="Web References\com.yemeksepeti.messaging\RestaurantStatusEntity.datasource">
+      <DependentUpon>Reference.map</DependentUpon>
+    </None>
+  </ItemGroup>
+  <ItemGroup>
+    <BootstrapperPackage Include="Microsoft.Net.Client.3.5">
+      <Visible>False</Visible>
+      <ProductName>.NET Framework 3.5 SP1 Client Profile</ProductName>
+      <Install>false</Install>
+    </BootstrapperPackage>
+    <BootstrapperPackage Include="Microsoft.Net.Framework.3.5.SP1">
+      <Visible>False</Visible>
+      <ProductName>.NET Framework 3.5 SP1</ProductName>
+      <Install>true</Install>
+    </BootstrapperPackage>
+    <BootstrapperPackage Include="Microsoft.Windows.Installer.3.1">
+      <Visible>False</Visible>
+      <ProductName>Windows Installer 3.1</ProductName>
+      <Install>true</Install>
+    </BootstrapperPackage>
+  </ItemGroup>
+  <ItemGroup>
+    <Service Include="{C0C07587-41A7-46C8-8FBD-3F9C8EBE2DDC}" />
+  </ItemGroup>
+  <ItemGroup>
+    <WCFMetadata Include="Service References\" />
+  </ItemGroup>
+  <ItemGroup>
+    <WebReferences Include="Web References\" />
+  </ItemGroup>
+  <ItemGroup>
+    <WebReferenceUrl Include="http://messaging.yemeksepeti.com/MessagingWebService/Integration.asmx%3fwsdl">
+      <UrlBehavior>Dynamic</UrlBehavior>
+      <RelPath>Web References\com.yemeksepeti.messaging\</RelPath>
+      <UpdateFromURL>http://messaging.yemeksepeti.com/MessagingWebService/Integration.asmx%3fwsdl</UpdateFromURL>
+      <ServiceLocationURL>
+      </ServiceLocationURL>
+      <CachedDynamicPropName>
+      </CachedDynamicPropName>
+      <CachedAppSettingsObjectName>Settings</CachedAppSettingsObjectName>
+      <CachedSettingsPropName>RESISFRONT_com_yemeksepeti_messaging_Integration</CachedSettingsPropName>
+    </WebReferenceUrl>
+  </ItemGroup>
+  <ItemGroup>
+    <WCFMetadataStorage Include="Service References\yemweb\" />
+  </ItemGroup>
+  <Import Project="$(MSBuildBinPath)\Microsoft.CSharp.targets" />
+  <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 
+       Other similar extension points exist, see Microsoft.Common.targets.
+  <Target Name="BeforeBuild">
+  </Target>
+  <Target Name="AfterBuild">
+  </Target>
+  -->
+</Project>

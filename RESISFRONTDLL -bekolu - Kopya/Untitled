@@ -1,0 +1,83 @@
+[2026-03-03 15:46:52] [I] Connection: Received Data Type: 50
+=== SaleRequest Property Listesi ===
+  - Items (List`1)
+  - Payment (PaymentInfo)
+  - Payments (List`1)
+  - IsInvoice (Boolean)
+  - Note (String)
+====================================
+✗ UYARI: TotalAmount property'si bulunamadı!
+✓ Adjust tipi bulundu: Bukka.PosIntegration.Internal.InternalAdjust
+=== Adjust Property Listesi ===
+  - description (String) - Public: True
+  - discountOrSurcharge (Int32) - Public: True
+  - type (Int32) - Public: True
+  - value (Int32) - Public: True
+==============================
+✗ UYARI: SaleRequest'te 'adjust' property'si bulunamadı!
+  Mevcut property'ler: Items, Payment, Payments, IsInvoice, Note
+  ⚠️ UYARI: Adjust objesi oluşturuldu ama property bulunamadı! Private field deneniyor...
+=== SaleRequest Field Listesi ===
+  - <Items>k__BackingField (List`1) - Public: False
+  - <Payment>k__BackingField (PaymentInfo) - Public: False
+  - <Payments>k__BackingField (List`1) - Public: False
+  - <IsInvoice>k__BackingField (Boolean) - Public: False
+  - <Note>k__BackingField (String) - Public: False
+================================
+⚠️ Adjust field bulunamadı, backing field oluşturuluyor...
+✗ KRİTİK: İndirim gönderilemedi! Mevcut property'ler: Items, Payment, Payments, IsInvoice, Note
+=== SaleRequest JSON (ProcessSale öncesi) ===
+{
+  "Items": [
+    {
+      "Name": "Alkol",
+      "ProductName": "Alkol",
+      "PluNo": null,
+      "PluNoValue": 0,
+      "Price": 145.000000,
+      "UnitPrice": 145.000000,
+      "VatRate": 2000.0,
+      "TaxPercent": 2000,
+      "SectionNo": 1,
+      "Quantity": 1,
+      "TotalPrice": 145.000000
+    }
+  ],
+  "Payment": {
+    "PaymentType": 0,
+    "Amount": 130.00
+  },
+  "Payments": [
+    {
+      "PaymentType": 0,
+      "Amount": 130.00
+    }
+  ],
+  "IsInvoice": false,
+  "Note": ""
+}
+===========================================
+⚠️ UYARI: Adjust JSON'da yok! Basket formatında manuel ekleme deneniyor...
+=== Basket JSON (adjust ile) ===
+{"basketID":"48af39ad-6b28-4fcc-88c1-ee21a99deafe","documentType":0,"taxFreeAmount":0,"isVoid":false,"createInvoice":false,"isWayBill":false,"items":[{"barcode":"","name":"Alkol","pluNo":0,"price":14500,"sectionNo":1,"taxPercent":20000,"type":0,"unit":"Adet","vatID":0,"limit":0,"quantity":1000,"paymentType":0}],"paymentItems":[{"description":"Nakit","amount":13000,"type":1}],"adjust":{"description":"15 TL indirim","discountOrSurcharge":0,"type":0,"value":1500}}
+================================
+[2026-03-03 15:46:59] [I] Connection: Sending Basket Data
+[2026-03-03 15:46:59] [I] Connection: {"basketID":"94acd3c8-d4eb-4a0a-b3bb-0bb3bd8469c2","documentType":0,"taxFreeAmount":0,"isVoid":false,"createInvoice":false,"isWayBill":false,"items":[{"barcode":"","name":"Alkol","pluNo":0,"price":14500,"quantity":1000,"sectionNo":1,"taxPercent":2000,"type":0,"unit":"Adet","vatID":0,"limit":0,"paymentType":0}],"paymentItems":[{"description":"Nakit","amount":13000,"type":1}]}
+[2026-03-03 15:46:59] [I] Connection: Request Type: 1 Enqueued 312 bytes to write.
+[2026-03-03 15:47:00] [I] TLVProtocol: Type of chunk: 9 - Length of chunk: 16 - Value of chunk:  - Control of chunk: 48715
+[2026-03-03 15:47:00] [I] TLVProtocol: Type of chunk: 1 - Length of chunk: 16 - Value of chunk: OK - Control of chunk: 12068
+[2026-03-03 15:47:00] [I] Connection: Received Data Type: 49
+[2026-03-03 15:47:00] [I] Connection: Received Data Type: 9
+[2026-03-03 15:47:00] [I] Connection: Received Data Type: 1
+[2026-03-03 15:47:00] [I] Connection: Received Data Type: 50
+[2026-03-03 15:47:03] [I] TLVProtocol: Type of chunk: 3 - Length of chunk: 176 - Value of chunk: {"basketID":"40adc735-b6f9-4740-b964-bedc13a855f5","documentType":-1,"InstanceIdentifier":"","invoiceID":"","isWayBill":false,"message":"Ödeme toplamı sepet tutarına eşit olmalıdır","status":1,"UUID":""} - Control of chunk: 4946
+[2026-03-03 15:47:03] [I] Connection: Received Data Type: 49
+[2026-03-03 15:47:03] [I] Connection: Received Data Type: 3
+[2026-03-03 15:47:03] [I] Connection: SALE_INFO Data Received
+[2026-03-03 15:47:03] [I] Connection: Request Type: 3 Enqueued 72 bytes to write.
+[2026-03-03 15:47:03] [I] Connection: Received Data Type: 50
+[2026-03-03 15:47:03] [I] TLVProtocol: Type of chunk: 3 - Length of chunk: 16 - Value of chunk: OK - Control of chunk: 38121
+[2026-03-03 15:47:03] [I] Connection: Received Data Type: 49
+[2026-03-03 15:47:03] [I] Connection: Received Data Type: 3
+[2026-03-03 15:47:03] [I] Connection: Received Data Type: 50
+'[3812] RESISFRONTDLL.exe' programı 4294967295 (0xffffffff) koduyla çıktı.

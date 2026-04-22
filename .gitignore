@@ -1,0 +1,67 @@
+# Visual Studio
+.vs/
+*.suo
+*.user
+*.userosscache
+*.sln.docstates
+
+# Build results
+[Dd]ebug/
+[Rr]elease/
+x64/
+x86/
+[Bb]in/
+[Oo]bj/
+[Ll]og/
+[Ll]ogs/
+
+# NuGet
+packages/
+*.nupkg
+
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+
+# Windows
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+
+# Compiled binaries
+*.exe
+*.dll
+*.pdb
+*.ocx
+*.cab
+
+# Archives
+*.rar
+*.zip
+
+# Log files
+*.log
+log.txt
+SCLogger-*.txt
+
+# IDE
+*.code-workspace
+
+# Temporary files
+*.tmp
+*.temp
+*~
+
+# Crystal Reports viewer (generated)
+**/aspnet_client/
+
+# Crystal Reports Yedekleme
+Crystal Reports Yedekleme Dosyalar*/
+
+# Upgrade logs
+UpgradeLog*.htm
+_UpgradeReport_Files/
+
+# Backend eski kurulum paketleri (compiled binaries)
+arka/

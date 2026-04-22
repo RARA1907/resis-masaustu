@@ -1,0 +1,10 @@
+---
+description: Türkçe karakterleri kodda bozma; değişken ve metin bütünlüğü
+alwaysApply: true
+---
+
+# Türkçe karakter koruma (zorunlu)
+
+- Kodda, yorumlarda, string literal’larda, SQL’de, UI metinlerinde ve **mevcut değişken/tanımlayıcı isimlerinde** Türkçe harfleri (ı, ş, ğ, ü, ö, ç, İ, vb.) **olduğu gibi koru**.
+- Türkçe karakterleri ASCII karşılıklarına çevirme, “normalize” etme veya “düzeltme” adıyla yeniden adlandırma **yasak**; yalnızca kullanıcı açıkça isterse veya proje zaten böyle bir standarda bağlıysa uygula.
+- Yeni kod yazarken proje ile tutarlı ol: dosyada zaten Türkçe isimlendirme varsa onu bozma; karışık dil varsa mevcut dosya stiline uy.

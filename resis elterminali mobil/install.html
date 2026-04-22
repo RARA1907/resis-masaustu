@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>RESIS POS Kurulum</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            margin: 0;
+        }
+        .container {
+            background: white;
+            padding: 40px;
+            border-radius: 15px;
+            text-align: center;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            max-width: 500px;
+        }
+        h1 {
+            color: #4CAF50;
+            margin-bottom: 20px;
+        }
+        #qrcode {
+            margin: 20px auto;
+            padding: 20px;
+            background: white;
+            border: 2px solid #f0f0f0;
+            border-radius: 10px;
+        }
+        .url {
+            background: #f0f0f0;
+            padding: 15px;
+            border-radius: 5px;
+            font-family: monospace;
+            margin: 20px 0;
+            word-break: break-all;
+            font-size: 14px;
+        }
+        .ip-list {
+            text-align: left;
+            background: #f9f9f9;
+            padding: 15px;
+            border-radius: 8px;
+            margin: 20px 0;
+        }
+        .ip-item {
+            padding: 10px;
+            margin: 5px 0;
+            background: white;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+        .ip-item:hover {
+            background: #4CAF50;
+            color: white;
+        }
+        .ip-item.active {
+            background: #4CAF50;
+            color: white;
+        }
+        .instructions {
+            background: #fff3cd;
+            padding: 15px;
+            border-radius: 8px;
+            margin-top: 20px;
+            text-align: left;
+        }
+        .instructions h3 {
+            margin-top: 0;
+            color: #856404;
+        }
+        .instructions ol {
+            margin: 10px 0;
+            padding-left: 20px;
+        }
+        .instructions li {
+            margin: 5px 0;
+        }
+    </style>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+</head>
+<body>
+    <div class="container">
+        <h1>🚀 RESIS POS Mobil Kurulum</h1>
+        
+        <div class="ip-list">
+            <strong>📡 Ağ Bağlantıları:</strong>
+            <div id="ipList"></div>
+        </div>
+        
+        <div id="qrcode"></div>
+        
+        <div class="url" id="url">Bağlantı adresi yükleniyor...</div>
+        
+        <div class="instructions">
+            <h3>📱 Kurulum Adımları:</h3>
+            <ol>
+                <li><strong>Aynı WiFi'ye bağlı olun</strong> (Bilgisayar ve telefon)</li>
+                <li>Yukarıdaki IP adreslerinden birini seçin</li>
+                <li>QR kodu telefonla okutun</li>
+                <li>
+                    <strong>Android:</strong> Chrome'da açılır, "Ana Ekrana Ekle" bildirimi gelir<br>
+                    <strong>iPhone:</strong> Safari'de açılır, Paylaş → Ana Ekrana Ekle
+                </li>
+            </ol>
+        </div>
+    </div>
+    
+    <script>
+        let qrcode = null;
+        
+        // Tüm olası IP adreslerini bul
+        function getLocalIPs() {
+            const ips = [];
+            
+            // Manuel olarak bilinen IP'leri ekle
+            <?php
+            // PHP ile server IP'sini al
+            echo "const serverIP = '" . $_SERVER['SERVER_ADDR'] . "';";
+            ?>
+            
+            // Yaygın local IP aralıkları
+            const possibleIPs = [
+                '192.168.1.',
+                '192.168.0.',
+                '10.0.0.',
+                '172.16.'
+            ];
+            
+            // Windows için ipconfig çıktısını simüle et
+            fetch('http://localhost/login.php')
+                .then(() => {
+                    ips.push({
+                        name: 'Localhost',
+                        ip: 'localhost',
+                        url: 'http://localhost/login.php'
+                    });
+                })
+                .catch(() => {});
+            
+            // Varsayılan IP'leri ekle
+            const defaultIPs = [
+                {name: 'Ana Bilgisayar', ip: window.location.hostname, url: `http://${window.location.hostname}/login.php`}
+            ];
+            
+            // IP listesini göster
+            showIPList(defaultIPs);
+            
+            // İlk IP için QR oluştur
+            if (defaultIPs.length > 0) {
+                generateQR(defaultIPs[0].url);
+            }
+        }
+        
+        function showIPList(ips) {
+            const listContainer = document.getElementById('ipList');
+            
+            // Mevcut bilgisayar IP'sini otomatik bul
+            const currentIP = window.location.hostname;
+            
+            // Eğer localhost ise, gerçek IP'yi göster
+            if (currentIP === 'localhost' || currentIP === '127.0.0.1') {
+                // XAMPP/Laragon için özel IP bulma
+                ips.push({
+                    name: 'Yerel Ağ (Önerilen)',
+                    ip: '<?php echo $_SERVER["SERVER_ADDR"] ?? "192.168.1.100"; ?>',
+                    url: 'http://<?php echo $_SERVER["SERVER_ADDR"] ?? "192.168.1.100"; ?>/login.php'
+                });
+            }
+            
+            ips.forEach((item, index) => {
+                const div = document.createElement('div');
+                div.className = 'ip-item' + (index === 0 ? ' active' : '');
+                div.innerHTML = `
+                    <strong>${item.name}:</strong> ${item.ip}
+                `;
+                div.onclick = () => {
+                    document.querySelectorAll('.ip-item').forEach(el => el.classList.remove('active'));
+                    div.classList.add('active');
+                    generateQR(item.url);
+                };
+                listContainer.appendChild(div);
+            });
+        }
+        
+        function generateQR(url) {
+            // Eski QR'ı temizle
+            document.getElementById('qrcode').innerHTML = '';
+            
+            // Yeni QR oluştur
+            qrcode = new QRCode(document.getElementById("qrcode"), {
+                text: url,
+                width: 200,
+                height: 200,
+                colorDark : "#000000",
+                colorLight : "#ffffff",
+                correctLevel : QRCode.CorrectLevel.H
+            });
+            
+            // URL'yi göster
+            document.getElementById('url').textContent = url;
+        }
+        
+        // Sayfa yüklendiğinde
+        getLocalIPs();
+    </script>
+    
+    <?php
+    // PHP ile gerçek IP adresini bul
+    function getServerIP() {
+        if (!empty($_SERVER['SERVER_ADDR'])) {
+            return $_SERVER['SERVER_ADDR'];
+        }
+        
+        // Windows için
+        $output = shell_exec('ipconfig');
+        preg_match('/IPv4.*?: (192\.168\.\d+\.\d+)/', $output, $matches);
+        if (isset($matches[1])) {
+            return $matches[1];
+        }
+        
+        // Linux için
+        $output = shell_exec('hostname -I');
+        $ips = explode(' ', trim($output));
+        if (isset($ips[0])) {
+            return $ips[0];
+        }
+        
+        return '192.168.1.100'; // Varsayılan
+    }
+    ?>
+    
+    <script>
+        // PHP'den gelen IP'yi kullan
+        const realIP = '<?php echo getServerIP(); ?>';
+        setTimeout(() => {
+            const realURL = `http://${realIP}/login.php`;
+            document.getElementById('url').textContent = realURL;
+            generateQR(realURL);
+            
+            // IP listesini güncelle
+            const listContainer = document.getElementById('ipList');
+            listContainer.innerHTML = '';
+            
+            const ipOptions = [
+                {name: 'Ana Bilgisayar (Önerilen)', ip: realIP, url: realURL},
+                {name: 'Alternatif', ip: window.location.hostname, url: `http://${window.location.hostname}/login.php`}
+            ];
+            
+            showIPList(ipOptions);
+        }, 100);
+    </script>
+</body>
+</html>

@@ -1,0 +1,79 @@
+═══════════════════════════════════════════════════════════════
+  BUKKA.POSINTEGRATION - HIZLI BAŞLANGIÇ
+═══════════════════════════════════════════════════════════════
+
+📦 1. DLL'LERİ YÜKLE
+   - Bukka.PosIntegration.dll → Projeye referans ekle
+   - IntegrationHub.dll → Aynı klasöre kopyala
+   - Platform Target = x86 olarak ayarla
+
+📝 2. USING EKLE
+   using Bukka.PosIntegration;
+   using Bukka.PosIntegration.Models;
+
+💻 3. KOD YAZ (3 ADIM)
+
+   // ADIM 1: Instance al
+   var pos = BukkaPosIntegration.Instance;
+
+   // ADIM 2: Request hazırla
+   var request = new SaleRequest
+   {
+       Items = new List<SaleItem>
+       {
+           new SaleItem
+           {
+               Name = "Ürün Adı",
+               Price = 50.00m,      // TL cinsinden
+               VatRate = 20m,       // %20 KDV
+               Quantity = 1
+           }
+       },
+       Payment = new PaymentInfo
+       {
+           PaymentType = PaymentType.Cash,  // veya CreditCard, FoodCard
+           Amount = 50.00m
+       }
+   };
+
+   // ADIM 3: Gönder
+   SaleResult result = pos.ProcessSale(request);
+
+   // ADIM 4: Kontrol et
+   if (result.Success)
+   {
+       Console.WriteLine("✅ Başarılı!");
+   }
+   else
+   {
+       Console.WriteLine($"❌ Hata: {result.Message}");
+   }
+
+═══════════════════════════════════════════════════════════════
+  İNDİRİM EKLEME
+═══════════════════════════════════════════════════════════════
+
+   request.DiscountAmount = 10.00m;        // 10 TL indirim
+   request.DiscountType = 0;               // 0 = Sabit, 1 = Yüzde
+   request.DiscountIsSurcharge = false;     // false = İndirim
+   request.DiscountDescription = "İndirim";
+
+═══════════════════════════════════════════════════════════════
+  ÖNEMLİ NOTLAR
+═══════════════════════════════════════════════════════════════
+
+✅ Fiyatlar TL cinsinden gönderilir (kuruş değil!)
+✅ DLL otomatik bağlanır (manuel bağlantı gerekmez)
+✅ Kart ödemelerinde metod BEKLER (max 30 saniye)
+✅ Nakit ödemeler hemen döner
+✅ Aynı anda sadece 1 satış işlenir (thread-safe)
+
+═══════════════════════════════════════════════════════════════
+  DETAYLI BİLGİ
+═══════════════════════════════════════════════════════════════
+
+📖 ENTEGRASYON_REHBERI.md  → Detaylı rehber
+💻 OrnekKullanim.cs         → Örnek kodlar
+📚 KULLANIM_KILAVUZU.md     → Tam dokümantasyon
+
+═══════════════════════════════════════════════════════════════

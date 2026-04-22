@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>RESIS POS Kurulum</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            margin: 0;
+            padding: 20px;
+        }
+        .container {
+            background: white;
+            padding: 40px;
+            border-radius: 15px;
+            text-align: center;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            max-width: 500px;
+            width: 100%;
+        }
+        h1 { color: #4CAF50; }
+        #qrcode { margin: 30px 0; }
+        .url {
+            background: #f0f0f0;
+            padding: 15px;
+            border-radius: 8px;
+            font-family: monospace;
+            margin: 20px 0;
+            word-break: break-all;
+        }
+        .loading { color: #666; }
+        .error { color: #f44336; }
+        .success { color: #4CAF50; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>📱 RESIS POS Mobil Kurulum</h1>
+        
+        <div id="status" class="loading">IP adresi bulunuyor...</div>
+        
+        <div id="qrcode"></div>
+        
+        <div class="url" id="url"></div>
+        
+        <div style="background: #fff3cd; padding: 15px; border-radius: 8px; margin-top: 20px; text-align: left;">
+            <strong>📝 Kurulum:</strong>
+            <ol style="margin: 10px 0; padding-left: 20px;">
+                <li>Telefon ve bilgisayar <strong>aynı WiFi'de</strong> olmalı</li>
+                <li>QR kodu okutun veya adresi girin</li>
+                <li>
+                    <strong>Android:</strong> "Ana Ekrana Ekle" bildirimi<br>
+                    <strong>iOS:</strong> Safari → Paylaş → Ana Ekrana Ekle
+                </li>
+            </ol>
+        </div>
+    </div>
+    
+    <script>
+        // IP adresini al ve QR oluştur
+        fetch('get-ip.php')
+            .then(response => response.json())
+            .then(data => {
+                document.getElementById('status').className = 'success';
+                document.getElementById('status').textContent = '✓ Bağlantı hazır!';
+                document.getElementById('url').textContent = data.url;
+                document.getElementById('qrcode').innerHTML = `<img src="${data.qr}" alt="QR Code">`;
+            })
+            .catch(error => {
+                // Manuel IP girişi
+                const ip = prompt('Bilgisayarın IP adresini girin (örn: 192.168.1.100):');
+                if (ip) {
+                    const url = `http://${ip}/login.php`;
+                    document.getElementById('url').textContent = url;
+                    document.getElementById('qrcode').innerHTML = `
+                        <img src="https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=${encodeURIComponent(url)}" alt="QR Code">
+                    `;
+                }
+            });
+    </script>
+</body>
+</html>
